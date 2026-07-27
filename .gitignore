@@ -1,0 +1,14 @@
+# deps
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# local env — NEVER commit this
+.env.local
+.env*.local
+
+# OS
+.DS_Store
+Thumbs.db
