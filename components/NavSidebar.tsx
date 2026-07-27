@@ -24,22 +24,10 @@ const CATEGORIES = [
         description: "IATA 2-letter 코드",
       },
       {
-        href: "/reference/shipping",
-        label: "선사 찾기",
-        icon: "🚢",
-        description: "SCAC 코드 · 얼라이언스",
-      },
-      {
         href: "/reference/airports",
         label: "공항코드 찾기",
         icon: "🏢",
         description: "IATA 3-letter 코드",
-      },
-      {
-        href: "/reference/seaports",
-        label: "항구코드 찾기",
-        icon: "⚓",
-        description: "UN/LOCODE",
       },
     ],
   },

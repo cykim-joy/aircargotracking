@@ -2,18 +2,16 @@
 
 import { useState, useRef } from "react";
 import { useSession } from "@/lib/useSession";
-import OceanResult from "@/components/OceanResult";
 import AirResult from "@/components/AirResult";
 import ExpressResult from "@/components/ExpressResult";
 import FlightResult from "@/components/FlightResult";
 import type {
-  OceanTrackingResponse,
   AirTrackingResponse,
   ExpressTrackingResponse,
   FlightTrackingResponse,
 } from "@/lib/types";
 
-type Tab = "ocean" | "air" | "express";
+type Tab = "air" | "express";
 
 const TABS: {
   id: Tab;
@@ -22,13 +20,6 @@ const TABS: {
   inputLabel: string;
   placeholder: string;
 }[] = [
-  {
-    id: "ocean",
-    label: "해상 Ocean",
-    icon: "🚢",
-    inputLabel: "Master B/L No.",
-    placeholder: "e.g. MAEU123456789",
-  },
   {
     id: "air",
     label: "항공 Air",
@@ -60,13 +51,12 @@ function Skeleton() {
 }
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<Tab>("ocean");
+  const [activeTab, setActiveTab] = useState<Tab>("air");
   const [inputValue, setInputValue] = useState("");
   const expressCarrier = "DHL" as const;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [oceanResult, setOceanResult] = useState<OceanTrackingResponse | null>(null);
   const [airResult, setAirResult] = useState<AirTrackingResponse | null>(null);
   const [expressResult, setExpressResult] = useState<ExpressTrackingResponse | null>(null);
   const [flightResult, setFlightResult] = useState<FlightTrackingResponse | null>(null);
@@ -113,7 +103,6 @@ export default function Home() {
     setActiveTab(tab);
     setInputValue("");
     setError(null);
-    setOceanResult(null);
     setAirResult(null);
     setExpressResult(null);
     setFlightResult(null);
@@ -123,12 +112,11 @@ export default function Home() {
   function clearResults() {
     setInputValue("");
     setError(null);
-    setOceanResult(null);
     setAirResult(null);
     setExpressResult(null);
   }
 
-  const hasResult = oceanResult || airResult || flightResult || expressResult;
+  const hasResult = airResult || flightResult || expressResult;
 
   async function handleSearch(e: React.FormEvent) {
     e.preventDefault();
@@ -137,7 +125,6 @@ export default function Home() {
 
     setLoading(true);
     setError(null);
-    setOceanResult(null);
     setAirResult(null);
     setExpressResult(null);
 
@@ -145,10 +132,7 @@ export default function Home() {
       let url: string;
       let body: object;
 
-      if (activeTab === "ocean") {
-        url = "/api/track/ocean";
-        body = { blNumber: value };
-      } else if (activeTab === "air") {
+      if (activeTab === "air") {
         url = "/api/track/flight";
         body = { flightNumber: value };
       } else {
@@ -168,9 +152,8 @@ export default function Home() {
       }
 
       const data = await res.json();
-      if (activeTab === "ocean")    setOceanResult(data as OceanTrackingResponse);
-      else if (activeTab === "air") setFlightResult(data as FlightTrackingResponse);
-      else                          setExpressResult(data as ExpressTrackingResponse);
+      if (activeTab === "air") setFlightResult(data as FlightTrackingResponse);
+      else                     setExpressResult(data as ExpressTrackingResponse);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unknown error");
     } finally {
@@ -222,10 +205,9 @@ export default function Home() {
       {/* Search card */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8">
         <h1 className="text-2xl font-bold text-slate-900 mb-1">
-          {activeTab === "air" ? "Air Shipment Tracking" : "Shipment Tracking"}
+          {activeTab === "air" ? "Air Shipment Tracking" : "Express Shipment Tracking"}
         </h1>
         <p className="text-slate-500 text-sm mb-6">
-          {activeTab === "ocean"   && "Enter a Master B/L number to view ocean freight status."}
           {activeTab === "air"     && "항공 편명을 직접 입력하거나, AWB을 첨부하세요."}
           {activeTab === "express" && "Select carrier and enter your tracking number."}
         </p>
@@ -442,7 +424,6 @@ export default function Home() {
         </div>
       )}
 
-      {!loading && oceanResult   && <OceanResult   data={oceanResult} />}
       {!loading && flightResult  && <FlightResult  data={flightResult} />}
       {!loading && expressResult && <ExpressResult data={expressResult} />}
     </>
