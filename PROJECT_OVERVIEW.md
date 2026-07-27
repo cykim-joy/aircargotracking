@@ -1,13 +1,15 @@
 # Shipment Tracker — Project Overview
 
-_최종 업데이트: 2026-07-15 (2차)_
+_최종 업데이트: 2026-07-27 (3차)_
 
 ---
 
 ## 무엇을 만드는가
 
-해상·항공·특송(DHL·FedEx) 운송 상태를 한 화면에서 조회할 수 있는 내부용 웹 대시보드.
-트래킹 번호를 입력하면 현재 상태, 위치, ETD/ETA, 컨테이너·화물 정보를 실시간으로 표시한다.
+항공·특송(DHL·FedEx) 운송 상태를 한 화면에서 조회할 수 있는 내부용 웹 대시보드.
+트래킹 번호를 입력하면 현재 상태, 위치, ETD/ETA, 화물 정보를 실시간으로 표시한다.
+
+> **2026-07-27:** 해상(Ocean) 탭 제거. 항공·특송 2탭 구조로 변경.
 
 ---
 
@@ -44,9 +46,7 @@ _최종 업데이트: 2026-07-15 (2차)_
 | 메뉴 | 내용 | 코드 형식 |
 |---|---|---|
 | 항공사 찾기 | 주요 항공사 (IATA 2-letter 코드) | `/reference/airlines` |
-| 선사 찾기 | 주요 컨테이너 선사 + 얼라이언스 | `/reference/shipping` |
 | 공항코드 찾기 | 주요 국제·화물 공항 | `/reference/airports` |
-| 항구코드 찾기 | 주요 항구 (UN/LOCODE) | `/reference/seaports` |
 
 ### 우측 메인 — 트래킹 검색
 
@@ -55,12 +55,6 @@ _최종 업데이트: 2026-07-15 (2차)_
 ---
 
 ## 운송 모드별 입력 및 표시 항목
-
-### 🚢 해상 (Ocean)
-
-- **입력:** Master B/L No.
-- **표시:** 선사, 선박명, 항차, POL/POD (UN/LOCODE), 현재 위치, ETD·ATD·ETA·ATA, 컨테이너 목록 (번호·타입·Seal No.·중량)
-- **API 우선순위:** `OCEAN_API_URL` 설정 시 실제 API → 없으면 mock
 
 ### ✈️ 항공 (Air)
 
@@ -278,4 +272,13 @@ IATA 편명으로 실시간 위치를 조회하는 과정에서 여러 소스를
 
 | 변수 | 용도 | 가입 경로 |
 |---|---|---|
-| `AVIATIONSTACK_API_KEY` | 항공 편명 ATD/ETA 조회 | https://aviationstack
+| `AVIATIONSTACK_API_KEY` | 항공 편명 ATD/ETA 조회 | https://aviationstack |
+
+---
+
+## 변경 이력
+
+| 날짜 | 내용 | 수정 파일 |
+|---|---|---|
+| 2026-07-27 | 해상(Ocean) 탭 제거. 항공·특송 2탭 구조로 변경. 사이드바에서 선사 찾기·항구코드 찾기 제거. | `app/page.tsx`, `components/NavSidebar.tsx` |
+| 2026-07-15 | 항공 편명 실시간 추적 기능 추가 (Aviationstack API). Leaflet 지도 제거, FlightRadar24 딥링크로 대체. | `app/api/track/flight/route.ts`, `components/FlightResult.tsx`, `lib/types.ts`, `.env.example` |
